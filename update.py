@@ -412,7 +412,7 @@ def apply(path):
             ensure_hist(p)
             if d.get("cat") and d["cat"] != p["cat"]:
                 set_cat(p, d["cat"], "Claude review of decision", changes)
-        for k in ("when", "note", "name", "mw", "town", "verified", "online"):
+        for k in ("when", "note", "name", "mw", "town", "verified", "online", "ad"):
             if d.get(k) is not None:
                 p[k] = d[k]
         if d.get("note"):
