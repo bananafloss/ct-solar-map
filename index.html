@@ -1,0 +1,404 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Solar Farms in Connecticut</title>
+<meta name="claude:search" content="Map of every grid-scale solar project before the Connecticut Siting Council, colored by status: operating, under construction, approved, pending, denied, withdrawn. Type a town to see its projects; hover a marker for capacity, case number and status history. Refreshed each quarter from Siting Council lists and EIA-860M.">
+<script>document.documentElement.setAttribute("data-theme","light");</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#FFFFFF; --panel:#FFFFFF; --panel-2:#F6F8FA;
+  --land:#EFF2F5; --land-hi:#E5EBF0; --line:#9BAAB7; --line-soft:#C6D0D8;
+  --ink:#151E27; --ink-2:#54626E; --ink-3:#8493A1; --rule:#D3DBE2;
+  --accent:#1B4C8A;
+  --c-oper:#164C99; --c-constr:#3A7BD5; --c-appr:#80B8F2; --c-approld:#80B8F2; --c-pend:#BF9300; --c-deny:#D64500; --c-gray:#6F7B85;
+  --marker-stroke:#2E3B47; --marker-inner:#FFFFFF;
+  --shadow:0 1px 2px rgba(20,30,40,.08),0 8px 24px rgba(20,30,40,.07);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0D1218; --panel:#151C24; --panel-2:#1B242D;
+    --land:#161E26; --land-hi:#1F2A34; --line:#4C5B68; --line-soft:#313C46;
+    --ink:#E7EEF4; --ink-2:#9EAFBD; --ink-3:#6A7B89; --rule:#26313B;
+    --accent:#8CBBEE;
+    --c-oper:#9CCBFF; --c-constr:#4F8FE0; --c-appr:#2C5CA0; --c-approld:#2C5CA0; --c-pend:#E8B23A; --c-deny:#F2703A; --c-gray:#7D8A95;
+    --marker-stroke:#0D1218; --marker-inner:#0D1218;
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0D1218; --panel:#151C24; --panel-2:#1B242D;
+    --land:#161E26; --land-hi:#1F2A34; --line:#4C5B68; --line-soft:#313C46;
+  --ink:#E7EEF4; --ink-2:#9EAFBD; --ink-3:#6A7B89; --rule:#26313B;
+  --accent:#8CBBEE;
+  --c-oper:#9CCBFF; --c-constr:#4F8FE0; --c-appr:#2C5CA0; --c-approld:#2C5CA0; --c-pend:#E8B23A; --c-deny:#F2703A; --c-gray:#7D8A95;
+  --marker-stroke:#0D1218; --marker-inner:#0D1218;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1400px;margin:0 auto;padding:32px 24px 64px}
+header.masthead{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:8px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+h1{font-family:Spectral,Georgia,serif;font-weight:600;font-size:clamp(30px,4.4vw,46px);
+  line-height:1.05;margin:8px 0 6px;text-wrap:balance;letter-spacing:-.01em}
+.dek{font-size:15px;color:var(--ink-2);max-width:62ch;margin:0}
+.dek b{color:var(--ink);font-weight:600}
+.stamp{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-3);margin-top:10px}
+.tally{display:flex;flex-wrap:wrap;gap:0;margin:18px 0 26px;border:1px solid var(--rule);
+  border-radius:3px;overflow:hidden;background:var(--panel)}
+.tally div{flex:1 1 130px;padding:12px 16px;border-right:1px solid var(--rule)}
+.tally div:last-child{border-right:0}
+.tally .k{font-family:"IBM Plex Mono",monospace;font-size:25px;font-weight:500;
+  font-variant-numeric:tabular-nums;line-height:1.1}
+.tally .l{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin-top:3px}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:30px;align-items:start}
+@media (max-width:980px){.cols{grid-template-columns:1fr}}
+.mapcard{background:var(--panel);border:1px solid var(--rule);border-radius:3px;
+  padding:14px;box-shadow:var(--shadow);position:relative}
+svg.map{width:100%;height:auto;display:block;overflow:visible}
+.tx{fill:none;stroke:#9A6B3F;stroke-linecap:round;stroke-linejoin:round;opacity:.75;pointer-events:visibleStroke}
+.tx.k345{stroke-width:2.1}.tx.k115{stroke-width:.95;stroke-dasharray:none;opacity:.6}
+.tx:hover{opacity:1;stroke:#6E4826}
+.lsw{display:inline-block;width:22px;height:0;border-top:2px solid #9A6B3F;vertical-align:middle;margin-right:8px}
+.twn{fill:var(--land);stroke:var(--line-soft);stroke-width:.9;stroke-linejoin:round}
+.twn.has{fill:var(--land-hi)}
+.grpnote{font-size:11px;color:var(--ink-3);margin:2px 0 0}
+.lsec{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);
+  font-weight:600;margin:12px 0 4px;padding-left:8px}
+.lsec:first-child{margin-top:2px}
+.twnname{font-family:"IBM Plex Sans",sans-serif;font-size:8.2px;fill:var(--ink-3);
+  text-anchor:middle;pointer-events:none;letter-spacing:.03em}
+.city{fill:var(--ink);opacity:.85;stroke:var(--panel);stroke-width:1}
+.cityname{font-family:Spectral,Georgia,serif;font-size:11.5px;fill:var(--ink);
+  pointer-events:none;paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.cityname.big{font-size:14px;font-weight:600}
+.mk{stroke-width:.8;cursor:pointer;transition:opacity .12s}
+.mk.ring{fill:var(--marker-inner);stroke-width:2.9}
+.mk.dash{fill:var(--marker-inner);stroke-width:2.2;stroke-dasharray:3.2 2.2}
+.halo{fill:var(--marker-inner);stroke:none;pointer-events:none}
+.dim{opacity:.13}
+.legend{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:16px 18px;
+  box-shadow:var(--shadow)}
+.legend h2,.panel h2{font-family:Spectral,Georgia,serif;font-size:17px;font-weight:600;margin:0 0 2px}
+.sub{font-size:12px;color:var(--ink-2);margin:0 0 12px}
+.lgrid{display:flex;flex-direction:column;gap:2px}
+.lrow{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:3px;
+  cursor:pointer;border:0;background:none;color:inherit;font:inherit;text-align:left;width:100%}
+.lrow:hover{background:var(--panel-2)}
+.lrow:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.lrow.off{opacity:.36}
+.sw{width:16px;height:16px;flex:0 0 16px;border-radius:50%;background:var(--marker-inner)}
+.lrow .lab{flex:1;font-size:13px}
+.lrow .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-2);
+  font-variant-numeric:tabular-nums}
+.hint{font-size:11.5px;color:var(--ink-3);margin-top:12px;padding-top:10px;border-top:1px solid var(--rule)}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:16px 18px;
+  margin-top:18px;box-shadow:var(--shadow)}
+.plist{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:0}
+.plist li{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:baseline;
+  padding:7px 0;border-top:1px solid var(--rule)}
+.plist li:first-child{border-top:0}
+.dotm{width:9px;height:9px;border-radius:50%;align-self:center}
+.pn{font-size:13.5px;font-weight:500}
+.pmeta{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-2);display:block;margin-top:2px}
+.pmw{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-2);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.grp{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);
+  font-weight:600;margin:16px 0 0}
+.grp:first-of-type{margin-top:4px}
+#tip{position:fixed;z-index:20;pointer-events:none;opacity:0;transition:opacity .1s;
+  background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:9px 11px;
+  box-shadow:var(--shadow);max-width:270px}
+#tip .tn{font-size:13.5px;font-weight:600;line-height:1.25}
+#tip .tm{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-2);margin-top:4px;
+  display:block;line-height:1.55}
+#tip .tsw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--rule);
+  font-size:12px;color:var(--ink-2);max-width:82ch}
+footer a{color:var(--accent)}
+.findbar{display:flex;align-items:center;gap:9px;margin-bottom:10px;flex-wrap:wrap}
+.findbar label{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+.findbar input{font:inherit;font-size:14px;padding:7px 11px;border:1px solid var(--line);
+  border-radius:3px;background:var(--panel);color:var(--ink);min-width:230px}
+.findbar input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#findout{font-size:12.5px;color:var(--ink-2)}
+.twn.sel{fill:var(--c-appr);fill-opacity:.20;stroke:var(--c-appr);stroke-width:1.8}
+.mk.faded{opacity:.16!important}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px;font-size:12px;color:var(--ink-2)}
+.toggles label{display:flex;align-items:center;gap:5px;cursor:pointer}
+
+/* compact layout, Oct 2026 */
+.cols{grid-template-columns:minmax(0,1fr) 230px;gap:20px}
+.mapcard{padding:12px 14px}
+@media (max-width:820px){.cols{grid-template-columns:1fr}}
+.tally{margin:12px 0 16px}
+.tally>div{flex:1 1 110px;padding:6px 12px}
+.tally .k,.tally .l{padding:0;border:0;flex:none}
+.tally .k{font-size:19px}
+.tally .l{font-size:10.5px;margin-top:1px}
+.legend{padding:12px 14px}
+.legend .sub{margin:0 0 6px}
+.lgrid{display:grid;grid-template-columns:1fr;gap:0}
+.lsec{display:none}
+.lrow{padding:4px 6px;gap:7px}
+.lrow .lab{font-size:12.5px;line-height:1.25}
+.sw{width:13px;height:13px;flex:0 0 13px}
+.findbar{gap:12px;margin-bottom:12px}
+.findbar label{font-size:13px}
+.findbar input{font-size:17px;padding:10px 14px;min-width:300px;flex:1 1 300px;max-width:440px}
+#findout{font-size:14px}
+.toggles{font-size:14.5px;gap:22px;margin-bottom:12px}
+.toggles input{width:20px;height:20px;margin:0;accent-color:var(--accent);cursor:pointer}
+@media (max-width:520px){.lgrid{grid-template-columns:1fr}.findbar input{min-width:0;width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="wrap">
+<header class="masthead">
+  <div class="eyebrow">Connecticut Siting Council &middot; grid-scale solar</div>
+  <h1>Solar Farms in Connecticut</h1>
+  <p class="dek">Every solar project before the Connecticut Siting Council: operating, under construction, approved and waiting, under review, denied, and withdrawn, on all 169 towns. Type a town below to see what is there.</p>
+</header>
+
+<div class="tally" id="tally"></div>
+<div class="stamp" id="stamp"></div>
+
+<div class="cols">
+  <div class="mapcard">
+    <div class="findbar">
+      <label for="townsearch">Find a town</label>
+      <input id="townsearch" type="search" placeholder="e.g. Mansfield, Enfield, Brooklyn&hellip;" autocomplete="off" spellcheck="false">
+      <span id="findout"></span>
+    </div>
+    <div class="toggles">
+      <label><input type="checkbox" id="tCounty" checked> Town names</label>
+      <label><input type="checkbox" id="tCity" checked> Cities</label>
+      <label><input type="checkbox" id="tSize" checked> Size by capacity</label>
+      <label><input type="checkbox" id="tTx" checked> Transmission lines</label>
+    </div>
+    <svg class="map" id="svg" role="img" aria-label="Map of Connecticut towns showing solar projects before the Siting Council by status"></svg>
+  </div>
+
+  <div>
+    <div class="legend">
+      <h2>Legend</h2>
+      <p class="sub">Click to hide or show.</p>
+      <div class="lgrid" id="legend"></div>
+      <div id="txkey" style="margin-top:8px"><p class="lsec">Grid</p>
+        <div style="font-size:12.5px;margin:3px 0"><span class="lsw" style="border-top-width:2.5px"></span>345 kV transmission</div>
+        <div style="font-size:12.5px;margin:3px 0"><span class="lsw" style="border-top-width:1px;opacity:.7"></span>115 kV transmission</div>
+        <p class="grpnote">Line routes from the federal HIFLD dataset (last revised 2023). Substations and distribution circuits are not shown.</p></div>
+      
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p style="font-size:11.5px;color:var(--ink-3)">The counts, markers and recent changes update each quarter. The notes below were written in October 2026.</p>
+  <p style="margin-top:10px"><b>How status is set.</b> Approved projects come from DEEP's siting layer, with build status checked against EIA's monthly generator inventory (EIA-860M). Six projects DEEP lists as unbuilt are operating, and two are under construction. Approvals, denials, withdrawals, and pending petitions since DEEP's July update come from the Siting Council's own case pages. Two large projects appear only in EIA's planning file. Approved projects not yet built are split by the Council's standard condition that an approval is void if construction is not finished within three years of the decision, unless the Council grants an extension or an appeal delays the clock; the split is computed from each decision date when the page loads. Marker area scales with capacity. Points are parcel centroids for DEEP records, geocoded addresses where available, and otherwise the town center (the tooltip says which).</p>
+  <p><b>Why so many projects are just under 2 MW.</b> The median approved project in Connecticut is <b>3 MW</b>, and a striking number come in at 1.99, 1.975 or 1.95. The cause is a statutory threshold. Public Act 17-218, passed in 2017 after a run of large solar proposals on eastern Connecticut farmland, sends any project above <b>2 MW</b> that touches prime farmland or core forest into a full certificate proceeding, with the Commissioner of Agriculture and DEEP each able to object. Below the line, a developer files a petition for a declaratory ruling instead &mdash; a far lighter process. Watch what the size distribution does at the threshold.</p>
+  <p style="margin-top:10px"><b>Where the big ones went.</b> The approved projects above 10 MW sit almost entirely in two places: the tobacco valley towns along the Connecticut River north of Hartford &mdash; East Windsor, Enfield, Somers, Simsbury &mdash; and the farm towns of the Quiet Corner and southeastern Connecticut: Brooklyn, Canterbury, Sprague, Pomfret, North Stonington, Waterford. Both are places with flat, cleared, formerly agricultural land near transmission. Most Connecticut towns have one approved project or none.</p>
+  <p style="margin-top:10px"><b>What changed in the October refresh.</b> DEEP has not updated its layer since 6 July 2026, so the new material comes from the Siting Council's case pages and EIA. The Council approved five projects after DEEP's update: Salem (Petition 1704, July), Simsbury (1698) and the Bradley Airport array in Windsor Locks (1708) in August, North Haven (1710) and Ellington (1711) in September. A sixth, Willington (1685, January 2026), was approved earlier but never appeared in DEEP's layer. EIA's August inventory shows no new Connecticut solar online since June. It does report two approved projects under construction: Petition 1555 in Windsor Locks and the Groton Flanders Road landfill (1682).</p>
+  <p style="margin-top:10px"><b>Denials and withdrawals.</b> DEEP's layer carries approvals only. Denials and withdrawals here come from the Council's case pages for petitions filed from November 2023 on (Petition 1601 and later) and dockets above 500, so older outcomes are not shown. Four denials turned up, all on environmental grounds: Hamden (1627, forest clearing), Manchester (1609, cumulative effects), Naugatuck (1660, acreage cleared), and Torrington (Docket 532). The Naugatuck site is back before the Council as Petition 1717, at twice the capacity. Separately, the Council denied the first construction plan for the approved Plymouth array (1696) in September and approved a revised plan two weeks later.</p>
+  <p style="margin-top:10px"><b>The pipeline.</b> Five matters are pending at the Council: Docket 550, a 50&nbsp;MW array on the Sterling&ndash;Plainfield line, and four petitions of 3 to 4&nbsp;MW in North Haven, Hebron, Naugatuck, and Haddam. EIA's planning file adds two projects with no Council approval: Broadleaf Solar, 200&nbsp;MW in Granby, listed as awaiting regulatory approval, and Pure Hedge LLC, 70&nbsp;MW in Sterling, which EIA reports as under construction. Pure Hedge sits a few kilometers from the Docket 550 site and may be the same project under its developer's name. The public record does not settle it.</p>
+  <p style="margin-top:10px"><b>DEEP's build flag understates what is running.</b> DEEP's layer lists 45 approved projects as not built. Matching each against EIA-860M by plant name, nameplate capacity, and county found six operating: Glastonbury Solar One since September 2025, North Franklin Solar and a 1.2&nbsp;MW array on Deming Road in Berlin since December 2025, Woodstock Solar One since March 2026, Stafford Solar One since April 2026, and the Mansfield landfill array since June 2026. The Berlin match is probable rather than certain, since EIA files it under New Britain. EIA's own status can lag too: it still lists the Putnam project (Docket 514, approved 2023) as awaiting approval.</p>
+<p style="margin-top:10px"><b>Why matching by location fails.</b> EIA rounds coordinates for a good number of records &mdash; 15 of the 102 Connecticut solar generators are given to two decimal places or fewer. Glastonbury Solar One is filed at 41.75,&nbsp;&minus;72.55, which is 3.9&nbsp;km from the actual site. A proximity search misses it entirely. Name, capacity and county together find it. Anyone repeating this exercise should not trust EIA's latitude and longitude.</p>
+  <p style="margin-top:10px"><b>Why this layer exists.</b> DEEP publishes it in response to <b>Section 16(b) of Public Act 26-127</b>, which requires calculating what share of a town's land area is covered by solar facilities. That is why the underlying records are whole parcels rather than project footprints: the acreage figures here are the parcels hosting a project, and the panels themselves cover less. It also means the state now has a statutory reason to count solar land use town by town &mdash; a policy instrument worth watching in its own right.</p>
+  <p style="margin-top:10px">Sources: Connecticut DEEP Community Renewable Energy Siting Tool (CREST), built with UConn CLEAR &mdash; <span style="font-family:'IBM Plex Mono',monospace">Solar_Approved_Projects</span> feature service (last edited 6 July 2026); Connecticut Siting Council petition and docket pages and decision documents (read 10 October 2026); EIA-860M, August 2026; town boundaries from the U.S. Census cartographic boundary files; addresses geocoded with the Census geocoder.</p>
+</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+let D;
+</script>
+<script>
+(async()=>{
+const [M,PJ,TX]=await Promise.all([fetch('map.json').then(r=>r.json()),fetch('projects.json').then(r=>r.json()),fetch('tx.json').then(r=>r.json()).catch(()=>({lines:[]}))]);
+D={...M,projects:PJ.projects,meta:PJ.meta};
+D.projects.forEach(p=>{if(p.cat==='lapsed'){p.cat='withdrawn';p.lapsed=1;}});
+// Council approvals are void if construction is not finished within three years (absent an extension or appeal).
+const fmtD=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+D.projects.forEach(p=>{
+  if(p.cat!=='appr_win'&&p.cat!=='appr_old') return;
+  const ad=p.ad?new Date(p.ad+'T00:00:00Z'):new Date(Date.UTC(p.yr||2099,11,31));
+  const dl=new Date(ad); dl.setUTCFullYear(dl.getUTCFullYear()+3);
+  p.cat=Date.now()>dl?'appr_old':'appr_win';
+  if(p.ad) p.dline='approved '+fmtD(ad)+' · build deadline '+fmtD(dl);
+});
+const CAT = {
+  oper:      {c:'var(--c-oper)',   shape:'fill', em:0, label:'Operating', st:'operating'},
+  constr:    {c:'var(--c-constr)',   shape:'fill', em:1, label:'Under construction', st:'under construction'},
+  appr_win:  {c:'var(--c-appr)',   shape:'fill', em:1, label:'Approved, not built', st:'not built'},
+  appr_old:  {c:'var(--c-approld)',shape:'ring', em:0, label:'Approved, past 3-year build deadline', st:'past build deadline'},
+  lapsed:    {c:'var(--c-gray)', shape:'dash', em:0, label:'Approval lapsed', st:'approval lapsed'},
+  pending:   {c:'var(--c-pend)',   shape:'dash', em:0, label:'Under review or proposed', st:'under review'},
+  denied:    {c:'var(--c-deny)',   shape:'fill', em:0, label:'Denied (2024–26)', st:'denied'},
+  withdrawn: {c:'var(--c-gray)',shape:'ring', em:0, label:'Withdrawn or lapsed', st:'withdrawn'}
+};
+const SECTIONS = [['Built and building',['oper','constr']], ['Approved, waiting',['appr_win','appr_old']], ['In the pipeline',['pending']], ['Turned down or dropped',['denied','withdrawn']]];
+const ORDER = ['appr_old','withdrawn','oper','pending','denied','appr_win','constr'];
+const NS='http://www.w3.org/2000/svg';
+const el=(n,a={})=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const hidden=new Set();
+const withProj=new Set(D.projects.flatMap(p=>p.town.split(' + ')));
+const svg=document.getElementById('svg');
+svg.setAttribute('viewBox',`-6 -6 ${D.W+12} ${D.H+12}`);
+const gT=el('g'), gTx=el('g'), gN=el('g'), gCity=el('g'), gM=el('g');
+const norm=s=>s.toLowerCase();
+const hasSet=new Set([...withProj].map(norm));
+D.towns.forEach(t=>{
+  const p=el('path',{d:t.d,class:'twn'+(hasSet.has(norm(t.n))?' has':'')});
+  p.appendChild(el('title')).textContent=t.n; gT.appendChild(p);
+  const x=el('text',{x:t.cx,y:t.cy,class:'twnname'}); x.textContent=t.n; gN.appendChild(x);
+});
+D.cities.forEach(c=>{
+  const sz=c.r===1?5.4:3.8;
+  gCity.appendChild(el('rect',{x:c.x-sz/2,y:c.y-sz/2,width:sz,height:sz,class:'city'}));
+  const t=el('text',{x:c.x+5.5,y:c.y+3.6,class:'cityname'+(c.r===1?' big':'')});
+  t.textContent=c.n; gCity.appendChild(t);
+});
+TX.lines.slice().sort((a,b)=>a.v-b.v).forEach(l=>{
+  const p=el('path',{d:l.d,class:'tx k'+(l.v>=300?'345':'115')});
+  const ends=[l.a,l.b].filter(x=>x&&x!=='NOT AVAILABLE'&&!/^TAP/.test(x)).map(x=>x.replace(/\b\w+/g,w=>w[0]+w.slice(1).toLowerCase()));
+  p.appendChild(el('title')).textContent=l.v+' kV line'+(ends.length===2?': '+ends.join(' – '):'');
+  gTx.appendChild(p);
+});
+svg.append(gT,gTx,gN,gCity,gM);
+const rOf=p=>document.getElementById('tSize').checked
+  ? Math.max(2.4+Math.sqrt(Math.max(p.mw||1,1))*0.8, CAT[p.cat].shape==='fill'&&p.cat!=='denied'?0:4.6) : 4.5;
+const tip=document.getElementById('tip');
+function showTip(e,p){
+  const k=CAT[p.cat];
+  const bits=[p.town, p.mw+' MW'+(p.ty?' · '+p.ty.replace('_',' ').toLowerCase():''), p.dk, p.when];
+  if (p.dline) bits.push(p.dline);
+  if (p.ac) bits.push(p.ac+' acres across '+p.parcels+' parcel'+(p.parcels>1?'s':''));
+  if (p.placed) bits.push('placed at '+p.placed);
+  if (p.verified) bits.push('⚑ '+p.verified);
+  if (p.note) bits.push(p.note);
+  if (p.hist && p.hist.length>1) bits.push('History: '+p.hist.map(h=>(h.src==='baseline'?'as of '+h.d:h.d)+' '+(h.s==='appr_win'||h.s==='appr_old'?'approved':CAT[h.s]?CAT[h.s].st:h.s)).join(' → '));
+  const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  bits.forEach((b,i)=>bits[i]=esc(b));
+  tip.innerHTML='<div class="tn">'+esc(p.name||p.dk)+'</div><span class="tm"><span class="tsw" style="background:'+k.c+'"></span>'
+    +(p.lapsed?'Approval lapsed':p.cat==='withdrawn'?'Withdrawn':k.label)+'<br>'+bits.join('<br>')+'</span>';
+  tip.style.opacity=1;
+  const pad=14,w=tip.offsetWidth,h=tip.offsetHeight;
+  let x=e.clientX+pad,y=e.clientY+pad;
+  if(x+w>innerWidth-8) x=e.clientX-w-pad;
+  if(y+h>innerHeight-8) y=e.clientY-h-pad;
+  tip.style.left=Math.max(8,x)+'px'; tip.style.top=Math.max(8,y)+'px';
+}
+const hideTip=()=>tip.style.opacity=0;
+function draw(){
+  gM.textContent='';
+  ORDER.forEach(cat=>{
+    const k=CAT[cat];
+    D.projects.filter(p=>p.cat===cat&&!hidden.has(cat)).forEach(p=>{
+      const r=rOf(p);
+      if(k.em) gM.appendChild(el('circle',{cx:p.x,cy:p.y,r:r+1.7,class:'halo'}));
+      const o=el('circle',{cx:p.x,cy:p.y,r:r,tabindex:'0',role:'img',
+        class:'mk'+(k.shape==='ring'?' ring':k.shape==='dash'?' dash':''),
+        'aria-label':p.dk+', '+k.label});
+      if(k.shape==='fill'){o.setAttribute('fill',k.c);o.setAttribute('stroke','var(--marker-stroke)');}
+      else o.setAttribute('stroke',k.c);
+      if(cat==='oper') o.setAttribute('opacity','.95');
+      o.addEventListener('mousemove',e=>showTip(e,p));
+      o.addEventListener('mouseleave',hideTip);
+      o.addEventListener('focus',()=>{const b=o.getBoundingClientRect();showTip({clientX:b.left+b.width/2,clientY:b.top},p);});
+      o.addEventListener('blur',hideTip);
+      gM.appendChild(o);
+    });
+  });
+}
+const legend=document.getElementById('legend');
+SECTIONS.forEach(([title,cats])=>{
+  const h=document.createElement('p'); h.className='lsec'; h.textContent=title; legend.appendChild(h);
+  cats.forEach(cat=>{
+    const k=CAT[cat], n=D.projects.filter(p=>p.cat===cat).length;
+    const b=document.createElement('button'); b.className='lrow'; b.type='button';
+    b.setAttribute('aria-pressed','true');
+    const st=k.shape==='fill'?'background:'+k.c+';box-shadow:0 0 0 1.5px var(--marker-inner) inset'
+      :'border:3px '+(k.shape==='dash'?'dashed':'solid')+' '+k.c;
+    b.innerHTML='<span class="sw" style="'+st+'"></span><span class="lab">'+k.label+'</span><span class="n">'+n+'</span>';
+    b.addEventListener('click',()=>{hidden.has(cat)?hidden.delete(cat):hidden.add(cat);
+      b.classList.toggle('off',hidden.has(cat)); b.setAttribute('aria-pressed',String(!hidden.has(cat))); draw();});
+    legend.appendChild(b);
+  });
+});
+const big=D.projects.filter(p=>p.mw>=10).sort((a,b)=>b.mw-a.mw);
+const ul=document.createElement('ul'); ul.className='plist';
+big.forEach(p=>{
+  const li=document.createElement('li');
+  li.innerHTML='<span class="dotm" style="background:'+CAT[p.cat].c+'"></span>'
+    +'<span><span class="pn">'+p.town+'</span><span class="pmeta">'+p.dk+' · '+p.when
+    +' · '+CAT[p.cat].st+(p.ac?' · '+p.ac+' acres':'')+'</span></span>'
+    +'<span class="pmw">'+p.mw+' MW</span>';
+  ul.appendChild(li);
+});
+
+document.getElementById('tCounty').addEventListener('change',e=>{gN.style.display=e.target.checked?'':'none';});
+document.getElementById('tTx').addEventListener('change',e=>{gTx.style.display=e.target.checked?'':'none';document.getElementById('txkey').style.display=e.target.checked?'':'none';});
+document.getElementById('tCity').addEventListener('change',e=>{gCity.style.display=e.target.checked?'':'none';});
+document.getElementById('tSize').addEventListener('change',draw);
+draw();
+
+// --- find a town -------------------------------------------------------
+const townPaths = new Map();
+[...gT.querySelectorAll('path')].forEach((p,i)=> townPaths.set(norm(D.towns[i].n), p));
+const search = document.getElementById('townsearch');
+const findout = document.getElementById('findout');
+function clearFind(){
+  townPaths.forEach(p=>p.classList.remove('sel'));
+  gM.querySelectorAll('.mk').forEach(m=>m.classList.remove('faded'));
+  findout.textContent='';
+}
+search.addEventListener('input', ()=>{
+  const q = norm(search.value.trim());
+  if (q.length < 2){ clearFind(); return; }
+  const names = [...townPaths.keys()];
+  const hit = names.find(n=>n===q) || names.find(n=>n.startsWith(q)) || names.find(n=>n.includes(q));
+  if (!hit){ clearFind(); findout.textContent='No town matches that.'; return; }
+  townPaths.forEach((p,n)=>p.classList.toggle('sel', n===hit));
+  const mine = D.projects.filter(p=>p.town.split(' + ').some(t=>norm(t)===hit));
+  const label = D.towns[[...townPaths.keys()].indexOf(hit)].n;
+  gM.querySelectorAll('.mk').forEach(m=>{
+    const lbl = (m.getAttribute('aria-label')||'');
+    m.classList.toggle('faded', !mine.some(p=>lbl.startsWith(p.dk+',')));
+  });
+  if (!mine.length){ findout.textContent = label + ' — no solar projects before the Siting Council.'; return; }
+  const cnt={}; mine.forEach(p=>{const k=CAT[p.cat].st; cnt[k]=(cnt[k]||0)+1;});
+  const mw = mine.filter(p=>!['denied','withdrawn','pending'].includes(p.cat)).reduce((s,p)=>s+p.mw,0);
+  findout.textContent = label + ' — ' + Object.entries(cnt).map(([k,n])=>n+' '+k).join(', ')
+    + (mw?' · '+(Math.round(mw*100)/100)+' MW approved':'');
+});
+search.addEventListener('search', ()=>{ if(!search.value) clearFind(); });
+
+
+// --- tally, stamp, recent changes -----------------------------------
+{
+  const n=c=>D.projects.filter(p=>c.includes(p.cat)).length;
+  const live=D.projects.filter(p=>['oper','constr','appr_win','appr_old'].includes(p.cat)).map(p=>p.mw).filter(x=>x).sort((a,b)=>a-b);
+  const med=live.length?live[Math.floor((live.length-1)/2)]:0;
+  const T=[[n(['oper']),'Operating','var(--c-oper)'],[n(['constr']),'Under construction','var(--c-constr)'],
+    [n(['appr_win','appr_old']),'Approved, not built','var(--c-appr)'],[n(['pending']),'Under review','var(--c-pend)'],
+    [n(['denied']),'Denied since 2024','var(--c-deny)'],[med.toFixed(1),'Median approved MW','']];
+  const tally=document.getElementById('tally');
+  T.forEach(([k,l,c])=>{const d=document.createElement('div');const a=document.createElement('div');a.className='k';a.textContent=k;if(c)a.style.color=c;
+    const b=document.createElement('div');b.className='l';b.textContent=l;d.append(a,b);tally.appendChild(d);});
+  const m=D.meta||{};
+  document.getElementById('stamp').textContent='Data updated '+(m.updated||'')+' · '+(m.eia_file||'')+' · Siting Council lists checked '+(m.csc_checked||'')+' · refreshed each quarter';
+  const log=(m.log||[]).filter(l=>!(l.changes.length===1&&l.changes[0]==='No changes')).slice(-4).reverse();
+  if(log.length){
+    const f=document.querySelector('footer');
+    const sec=document.createElement('div');
+    const h=document.createElement('p');h.innerHTML='<b>Recent changes.</b>';sec.appendChild(h);
+    log.forEach(l=>{const p=document.createElement('p');p.style.marginTop='4px';
+      const pretty=c=>c.replace(/\s*\[[^\]]*\]/g,'').replace(/^NEW /,'New: ').replace(/\b(appr_win|appr_old)\b/g,'approved').replace(/\b(oper|constr|pending|denied|withdrawn|lapsed)\b/g,k=>CAT[k]?CAT[k].st:k).replace(/ -> /g,' → ');
+      p.textContent=l.date+': '+l.changes.filter(c=>!/note updated|linked to EIA/.test(c)).map(pretty).join('; ');sec.appendChild(p);});
+    f.insertBefore(sec,f.firstChild);
+  }
+}
+})();
+</script>
+
+</body></html>
