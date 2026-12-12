@@ -387,7 +387,15 @@ search.addEventListener('search', ()=>{ if(!search.value) clearFind(); });
     const b=document.createElement('div');b.className='l';b.textContent=l;d.append(a,b);tally.appendChild(d);});
   const m=D.meta||{};
   document.getElementById('stamp').textContent='Data updated '+(m.updated||'')+' · '+(m.eia_file||'')+' · Siting Council lists checked '+(m.csc_checked||'')+' · refreshed each quarter';
-  const log=(m.log||[]).filter(l=>!(l.changes.length===1&&l.changes[0]==='No changes')).slice(-4).reverse();
+  const rep=(m.reports||[]).slice(-1)[0];
+  const GH={new:'New applications',decided:'Decisions on pending cases',constr:'Moved to construction',oper:'Now operating',other:'Other status changes',gone:'No longer listed'};
+  if(rep){const f=document.querySelector('footer');const sec=document.createElement('div');
+    const h=document.createElement('p');h.innerHTML='<b>Changes in the '+rep.date+' update.</b>';sec.appendChild(h);
+    const G=Object.entries(rep.groups);
+    if(!G.length){const p=document.createElement('p');p.textContent='No changes since the previous update.';sec.appendChild(p);}
+    G.forEach(([g,ls])=>{const p=document.createElement('p');p.style.marginTop='4px';p.textContent=GH[g]+': '+ls.join('; ');sec.appendChild(p);});
+    f.insertBefore(sec,f.firstChild);}
+  const log=rep?[]:(m.log||[]).filter(l=>!(l.changes.length===1&&l.changes[0]==='No changes')).slice(-4).reverse();
   if(log.length){
     const f=document.querySelector('footer');
     const sec=document.createElement('div');
